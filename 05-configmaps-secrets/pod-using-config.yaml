@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: config-test-pod
+spec:
+  containers:
+  - name: test-container
+    image: busybox
+    command: ['sh', '-c', 'echo "ENV: $APP_ENV, DEBUG: $APP_DEBUG, USER: $USERNAME" && sleep 3600']
+    env:
+    - name: APP_ENV
+      valueFrom:
+        configMapKeyRef:
+          name: app-config
+          key: APP_ENV
+    - name: APP_DEBUG
+      valueFrom:
+        configMapKeyRef:
+          name: app-config
+          key: APP_DEBUG
+    - name: USERNAME
+      valueFrom:
+        secretKeyRef:
+          name: app-secret
+          key: username
